@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional POS Invoice System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .invoice-container {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+
+        .company-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .company-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .company-details {
+            flex: 1;
+            text-align: center;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .sonic-logo {
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sonic-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .company-details h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .company-details p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .invoice-meta {
+            text-align: right;
+        }
+
+        .invoice-number {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .invoice-date {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .form-section {
+            padding: 30px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            align-items: end;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .actions-section {
+            padding: 20px 30px;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .actions-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn:disabled {
+            background: #9ca3af !important;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .table-section {
+            padding: 30px;
+            background: white;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .table-instruction {
+            font-size: 12px;
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .invoice-table thead {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            color: white;
+        }
+
+        .invoice-table th {
+            padding: 16px 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .invoice-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .invoice-table tbody tr {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .invoice-table tbody tr:hover {
+            background: #f8fafc;
+            transform: scale(1.01);
+        }
+
+        .invoice-table tbody tr.selected {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-left: 4px solid #3b82f6;
+        }
+
+        .invoice-table input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .invoice-table input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+        }
+
+        .invoice-table input:disabled {
+            background: #f9fafb;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .row-number {
+            background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+            font-weight: 700;
+            color: #374151;
+            width: 50px;
+        }
+
+        .totals-section {
+            padding: 30px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .totals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .total-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .total-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .total-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .total-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .total-input {
+            width: 100px;
+            padding: 8px 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .total-input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .final-total {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .final-total .total-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 700;
+        }
+
+        .final-total .total-value {
+            color: white;
+            font-weight: 900;
+        }
+
+        .footer-section {
+            padding: 30px;
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-footer {
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 10px;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+            color: white;
+        }
+
+        .status-info {
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 10px;
+            }
+
+            .header-section {
+                padding: 20px;
+            }
+
+            .company-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .invoice-meta {
+                text-align: center;
+            }
+
+            .form-section,
+            .table-section,
+            .totals-section {
+                padding: 20px;
+            }
+
+            .actions-grid {
+                justify-content: center;
+            }
+
+            .invoice-table {
+                font-size: 12px;
+            }
+
+            .invoice-table th,
+            .invoice-table td {
+                padding: 8px 4px;
+            }
+
+            .totals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-section {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .invoice-container {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Customer Info Display Styles */
+        .customer-info-display {
+            display: none;
+            padding: 15px 30px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 12px;
+        }
+
+        .customer-info-compact {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .customer-info-compact span {
+            color: #374151;
+            font-size: 12px;
+        }
+
+        .customer-info-compact strong {
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        /* Print Styles */
+        @media print {
+            .print-only {
+                display: block !important;
+            }
+            
+            .form-section,
+            .actions-section,
+            .footer-section {
+                display: none !important;
+            }
+            
+            .customer-info-display {
+                display: block !important;
+                background: white !important;
+                border: 1px solid #000 !important;
+                margin-bottom: 10px !important;
+            }
+            
+            .customer-info-compact {
+                font-size: 10px !important;
+            }
+            
+            .invoice-container {
+                box-shadow: none !important;
+                border: 1px solid #000 !important;
+            }
+            
+            .header-section {
+                background: white !important;
+                color: black !important;
+                border-bottom: 2px solid #000 !important;
+            }
+            
+            .table-section {
+                padding: 10px !important;
+            }
+            
+            .totals-section {
+                padding: 3px !important;
+                background: white !important;
+            }
+            
+            .totals-grid {
+                grid-template-columns: repeat(5, 1fr) !important;
+                gap: 2px !important;
+                max-width: 100% !important;
+            }
+            
+            .total-item {
+                border: none !important;
+                margin: 0px !important;
+                padding: 4px !important;
+            }
+            
+            .total-label {
+                font-size: 6px !important;
+                margin-bottom: 1px !important;
+            }
+            
+            .total-value {
+                font-size: 9px !important;
+            }
+            
+            .total-input {
+                width: 45px !important;
+                padding: 2px !important;
+                font-size: 8px !important;
+            }
+            
+            #discount-type {
+                font-size: 8px !important;
+                width: 80px !important;
+            }
+            
+            .final-total {
+                background: #e5e7eb !important;
+                color: black !important;
+                border: 2px solid #000 !important;
+            }
+            
+            .final-total .total-label {
+                font-weight: 700 !important;
+                color: #000 !important;
+            }
+            
+            .final-total .total-value {
+                font-weight: 900 !important;
+                color: #000 !important;
+                font-size: 12px !important;
+            }
+            
+            .invoice-table {
+                border: 1px solid #000 !important;
+            }
+            
+            .invoice-table th,
+            .invoice-table td {
+                border: 1px solid #000 !important;
+                padding: 5px !important;
+                font-size: 10px !important;
+            }
+            
+            .invoice-table thead {
+                background: #f0f0f0 !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="invoice-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="company-info">
+                <div class="logo-icon sonic-logo">
+                    <img src="sonic logo.png" alt="SONIC Logo" style="width: 120px; height: 120px;">
+                </div>
+                
+                <div class="company-details">
+                    <h1>SONIC COMPANY</h1>
+                   
+                </div>
+                
+                <div class="invoice-meta">
+                    <div class="invoice-number">Invoice #<span id="invoice-number">INV-001</span></div>
+                    <div class="invoice-date" id="invoice-date"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Info Display (for print/save) -->
+        <div class="customer-info-display print-only">
+            <div class="customer-info-compact">
+                <span><strong>Customer:</strong> <span id="display-customer-account">-</span></span>
+                <span><strong>Payment:</strong> <span id="display-payment-method">-</span></span>
+                <span><strong>Currency:</strong> <span id="display-currency">-</span></span>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="customer-account">
+                        <i class="fas fa-user"></i> Customer Account
+                    </label>
+                    <input type="text" id="customer-account" placeholder="Enter customer details">
+                </div>
+                <div class="form-group">
+                    <label for="currency">
+                        <i class="fas fa-dollar-sign"></i> Currency
+                    </label>
+                    <select id="currency">
+                        <option value="USD">USD ($)</option>
+                        <option value="IQD">IQD (د.ع)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="payment-method">
+                        <i class="fas fa-credit-card"></i> Payment Method
+                    </label>
+                    <select id="payment-method">
+                        <option value="on-account">On Account</option>
+                        <option value="cash">Cash Payment</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="check">Check</option>
+                        <option value="bank-transfer">Bank Transfer</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions Section -->
+        <div class="actions-section">
+            <div class="actions-grid">
+                <button class="btn btn-primary" onclick="addRow()">
+                    <i class="fas fa-plus"></i> Add New Row
+                </button>
+                <button class="btn btn-danger" onclick="removeLastRow()">
+                    <i class="fas fa-minus"></i> Remove Last Row
+                </button>
+                <button id="delete-selected-btn" class="btn btn-warning" onclick="deleteSelectedRow()" disabled>
+                    <i class="fas fa-trash"></i> Delete Selected Row
+                </button>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-section">
+            <div class="table-header">
+                <h2 class="table-title">Invoice Items</h2>
+                <div class="table-instruction">Click on any row to select for deletion</div>
+            </div>
+            
+            <table class="invoice-table" id="invoice-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">#</th>
+                        <th style="width: 120px;">Barcode</th>
+                        <th style="width: 200px;">Item Name</th>
+                        <th style="width: 80px;">Qty</th>
+                        <th style="width: 100px;">Price</th>
+                        <th style="width: 100px;">Total</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody id="invoice-tbody">
+                    <tr id="row-1" onclick="selectRow(1)">
+                        <td class="row-number">1</td>
+                        <td><input type="text" id="barcode-1" placeholder="Scan barcode" onclick="event.stopPropagation()"></td>
+                        <td><input type="text" id="item-name-1" placeholder="Enter item name" onclick="event.stopPropagation()"></td>
+                        <td><input type="number" id="quantity-1" value="0" min="0" step="1" onclick="event.stopPropagation()"></td>
+                        <td><input type="number" id="retail-price-1" value="0.00" min="0" step="0.01" onclick="event.stopPropagation()"></td>
+                        <td><input type="number" id="total-1" value="0.00" disabled onclick="event.stopPropagation()"></td>
+                        <td><input type="text" id="note-1" placeholder="Add note" onclick="event.stopPropagation()"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Totals Section -->
+        <div class="totals-section">
+            <div class="totals-grid">
+                <div class="total-item">
+                    <div class="total-label">Total Quantity</div>
+                    <div class="total-value" id="total-quantity">0</div>
+                </div>
+                <div class="total-item">
+                    <div class="total-label">Subtotal</div>
+                    <div class="total-value"><span id="currency-symbol">$</span><span id="subtotal">0.00</span></div>
+                </div>
+                <div class="total-item">
+                    <div class="total-label">Discount Type</div>
+                    <select id="discount-type" class="total-input" style="width: 100px;font-size: 12px ;">
+                        <option value="amount">Amount</option>
+                        <option value="percentage">%</option>
+                    </select>
+                </div>
+                <div class="total-item">
+                    <div class="total-label">Discount</div>
+                    <input type="number" id="discount" class="total-input" value="0.00" min="0" step="0.01">
+                </div>
+                <div class="total-item final-total">
+                    <div class="total-label">Final Total</div>
+                    <div class="total-value"><span id="final-currency-symbol">$</span><span id="total-sum">0.00</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <div class="footer-section">
+            <div class="status-info">
+                <i class="fas fa-info-circle"></i>
+                Status: Ready to process
+            </div>
+            <div class="footer-actions">
+                <button class="btn btn-save btn-footer" onclick="saveInvoice()">
+                    <i class="fas fa-save"></i> Save Invoice
+                </button>
+                <button class="btn btn-print btn-footer" onclick="printInvoice()">
+                    <i class="fas fa-print"></i> Print Invoice
+                </button>
+                <button class="btn btn-cancel btn-footer" onclick="cancelInvoice()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let rowCount = 1;
+    const maxRows = 100;
+    let selectedRowId = null;
+    let rowIds = [1];
+    let invoiceCounter = 1;
+
+    // Initialize the system
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeInvoice();
+        addEventListenersToRow(1);
+        document.getElementById('discount').addEventListener('input', updateInvoiceSum);
+        document.getElementById('discount-type').addEventListener('change', updateDiscountType);
+        document.getElementById('currency').addEventListener('change', updateCurrencySymbol);
+        document.getElementById('customer-account').addEventListener('input', updateCustomerInfoDisplay);
+        document.getElementById('payment-method').addEventListener('change', updateCustomerInfoDisplay);
+        document.getElementById('currency').addEventListener('change', updateCustomerInfoDisplay);
+    });
+
+    function initializeInvoice() {
+        // Set current date
+        const now = new Date();
+        const dateString = now.toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        document.getElementById('invoice-date').textContent = dateString;
+        
+        // Generate invoice number
+        const invoiceNumber = 'INV-' + String(invoiceCounter).padStart(4, '0');
+        document.getElementById('invoice-number').textContent = invoiceNumber;
+    }
+
+    function addEventListenersToRow(rowNumber) {
+        const quantityInput = document.getElementById(`quantity-${rowNumber}`);
+        const priceInput = document.getElementById(`retail-price-${rowNumber}`);
+        
+        if (quantityInput && priceInput) {
+            quantityInput.addEventListener('input', () => updateRowTotal(rowNumber));
+            priceInput.addEventListener('input', () => updateRowTotal(rowNumber));
+            quantityInput.addEventListener('focus', () => addLoadingEffect(quantityInput));
+            priceInput.addEventListener('focus', () => addLoadingEffect(priceInput));
+        }
+    }
+
+    function addLoadingEffect(element) {
+        element.classList.add('loading');
+        setTimeout(() => {
+            element.classList.remove('loading');
+        }, 1000);
+    }
+
+    function updateRowTotal(rowNumber) {
+        const quantity = parseFloat(document.getElementById(`quantity-${rowNumber}`).value) || 0;
+        const retailPrice = parseFloat(document.getElementById(`retail-price-${rowNumber}`).value) || 0;
+        const total = quantity * retailPrice;
+        document.getElementById(`total-${rowNumber}`).value = total.toFixed(2);
+        updateInvoiceSum();
+    }
+
+    function updateInvoiceSum() {
+        let subtotal = 0;
+        let totalQuantity = 0;
+        
+        rowIds.forEach(rowId => {
+            const totalElement = document.getElementById(`total-${rowId}`);
+            const quantityElement = document.getElementById(`quantity-${rowId}`);
+            if (totalElement && quantityElement) {
+                const rowTotal = parseFloat(totalElement.value) || 0;
+                const quantity = parseFloat(quantityElement.value) || 0;
+                subtotal += rowTotal;
+                totalQuantity += quantity;
+            }
+        });
+        
+        const discountType = document.getElementById('discount-type').value;
+        const discountInput = parseFloat(document.getElementById('discount').value) || 0;
+        
+        let discount = 0;
+        if (discountType === 'percentage') {
+            discount = (subtotal * discountInput) / 100;
+        } else {
+            discount = discountInput;
+        }
+        
+        const finalTotal = subtotal - discount;
+        
+        document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+        document.getElementById('total-sum').textContent = Math.max(0, finalTotal).toFixed(2);
+        document.getElementById('total-quantity').textContent = totalQuantity;
+    }
+
+    function updateDiscountType() {
+        const discountType = document.getElementById('discount-type').value;
+        const discountInput = document.getElementById('discount');
+        
+        if (discountType === 'percentage') {
+            discountInput.max = 100;
+            discountInput.step = 0.01;
+            discountInput.placeholder = '0.00';
+        } else {
+            discountInput.max = '';
+            discountInput.step = 0.01;
+            discountInput.placeholder = '0.00';
+        }
+        
+        // Recalculate totals when discount type changes
+        updateInvoiceSum();
+    }
+
+    function updateCurrencySymbol() {
+        const currency = document.getElementById('currency').value;
+        const symbol = currency === 'IQD' ? 'د.ع' : '$';
+        document.getElementById('currency-symbol').textContent = symbol;
+        document.getElementById('final-currency-symbol').textContent = symbol;
+    }
+
+    function updateCustomerInfoDisplay() {
+        const customerAccount = document.getElementById('customer-account').value || '-';
+        const paymentMethod = document.getElementById('payment-method').value;
+        const currency = document.getElementById('currency').value;
+        
+        // Format payment method for display
+        const paymentMethodText = {
+            'on-account': 'On Account',
+            'cash': 'Cash',
+            'card': 'Card',
+            'check': 'Check',
+            'bank-transfer': 'Bank Transfer'
+        }[paymentMethod] || paymentMethod;
+        
+        // Format currency for display
+        const currencyText = currency === 'IQD' ? 'IQD (د.ع)' : 'USD ($)';
+        
+        document.getElementById('display-customer-account').textContent = customerAccount;
+        document.getElementById('display-payment-method').textContent = paymentMethodText;
+        document.getElementById('display-currency').textContent = currencyText;
+    }
+
+    function selectRow(rowId) {
+        const allRows = document.querySelectorAll('#invoice-tbody tr');
+        allRows.forEach(row => row.classList.remove('selected'));
+        
+        const selectedRow = document.getElementById(`row-${rowId}`);
+        if (selectedRow) {
+            if (selectedRowId === rowId) {
+                selectedRowId = null;
+                document.getElementById('delete-selected-btn').disabled = true;
+            } else {
+                selectedRow.classList.add('selected');
+                selectedRowId = rowId;
+                document.getElementById('delete-selected-btn').disabled = false;
+            }
+        }
+    }
+
+    function deleteSelectedRow() {
+        if (!selectedRowId) {
+            showNotification("Please select a row to delete.", "warning");
+            return;
+        }
+
+        if (rowIds.length <= 1) {
+            showNotification("Cannot delete the last remaining row.", "error");
+            return;
+        }
+
+        if (confirm(`Are you sure you want to delete row ${selectedRowId}?`)) {
+            const rowToDelete = document.getElementById(`row-${selectedRowId}`);
+            if (rowToDelete) {
+                rowToDelete.style.animation = 'slideOut 0.3s ease-in';
+                setTimeout(() => {
+                    rowToDelete.remove();
+                    const index = rowIds.indexOf(selectedRowId);
+                    if (index > -1) {
+                        rowIds.splice(index, 1);
+                    }
+                    renumberRows();
+                    selectedRowId = null;
+                    document.getElementById('delete-selected-btn').disabled = true;
+                    updateInvoiceSum();
+                    showNotification("Row deleted successfully.", "success");
+                }, 300);
+            }
+        }
+    }
+
+    function renumberRows() {
+        const tbody = document.getElementById('invoice-tbody');
+        const rows = tbody.querySelectorAll('tr');
+        const newRowIds = [];
+        
+        rows.forEach((row, index) => {
+            const newRowNumber = index + 1;
+            row.id = `row-${newRowNumber}`;
+            row.querySelector('.row-number').textContent = newRowNumber;
+            
+            const inputs = row.querySelectorAll('input');
+            inputs.forEach(input => {
+                const inputType = input.id.split('-')[0];
+                input.id = `${inputType}-${newRowNumber}`;
+            });
+            
+            row.setAttribute('onclick', `selectRow(${newRowNumber})`);
+            addEventListenersToRow(newRowNumber);
+            newRowIds.push(newRowNumber);
+        });
+        
+        rowIds = newRowIds;
+        rowCount = rowIds.length;
+    }
+
+
+    function addRow() {
+        if (rowIds.length >= maxRows) {
+            showNotification(`Maximum ${maxRows} rows allowed.`, "warning");
+            return false;
+        }
+
+        const newRowId = Math.max(...rowIds) + 1;
+        rowIds.push(newRowId);
+        rowCount = rowIds.length;
+        
+        const tbody = document.getElementById('invoice-tbody');
+        const newRow = document.createElement('tr');
+        newRow.id = `row-${newRowId}`;
+        newRow.setAttribute('onclick', `selectRow(${newRowId})`);
+        newRow.style.animation = 'slideIn 0.3s ease-out';
+        
+        newRow.innerHTML = `
+            <td class="row-number">${newRowId}</td>
+            <td><input type="text" id="barcode-${newRowId}" placeholder="Scan barcode" onclick="event.stopPropagation()"></td>
+            <td><input type="text" id="item-name-${newRowId}" placeholder="Enter item name" onclick="event.stopPropagation()"></td>
+            <td><input type="number" id="quantity-${newRowId}" value="0" min="0" step="1" onclick="event.stopPropagation()"></td>
+            <td><input type="number" id="retail-price-${newRowId}" value="0.00" min="0" step="0.01" onclick="event.stopPropagation()"></td>
+            <td><input type="number" id="total-${newRowId}" value="0.00" disabled onclick="event.stopPropagation()"></td>
+            <td><input type="text" id="note-${newRowId}" placeholder="Add note" onclick="event.stopPropagation()"></td>
+        `;
+        
+        tbody.appendChild(newRow);
+        addEventListenersToRow(newRowId);
+        updateInvoiceSum();
+        
+        setTimeout(() => {
+            document.getElementById(`barcode-${newRowId}`).focus();
+        }, 300);
+        
+        showNotification("New row added successfully.", "success");
+        return true;
+    }
+
+    function removeLastRow() {
+        if (rowIds.length <= 1) {
+            showNotification("Cannot remove the last remaining row.", "error");
+            return false;
+        }
+
+        const lastRowId = Math.max(...rowIds);
+        const rowToRemove = document.getElementById(`row-${lastRowId}`);
+        if (rowToRemove) {
+            rowToRemove.style.animation = 'slideOut 0.3s ease-in';
+            setTimeout(() => {
+                rowToRemove.remove();
+                const index = rowIds.indexOf(lastRowId);
+                if (index > -1) {
+                    rowIds.splice(index, 1);
+                }
+                rowCount = rowIds.length;
+                
+                if (selectedRowId === lastRowId) {
+                    selectedRowId = null;
+                    document.getElementById('delete-selected-btn').disabled = true;
+                }
+                
+                updateInvoiceSum();
+                showNotification("Last row removed successfully.", "success");
+            }, 300);
+        }
+        
+        return true;
+    }
+
+    function saveInvoice() {
+        // Update customer info display before saving
+        updateCustomerInfoDisplay();
+        
+        const invoiceData = {
+            invoiceNumber: document.getElementById('invoice-number').textContent,
+            date: document.getElementById('invoice-date').textContent,
+            customerAccount: document.getElementById('customer-account').value,
+            currency: document.getElementById('currency').value,
+            paymentMethod: document.getElementById('payment-method').value,
+            items: [],
+            totalQuantity: parseInt(document.getElementById('total-quantity').textContent) || 0,
+            discountType: document.getElementById('discount-type').value,
+            discountInput: parseFloat(document.getElementById('discount').value) || 0,
+            discount: parseFloat(document.getElementById('discount').value) || 0,
+            subtotal: parseFloat(document.getElementById('subtotal').textContent) || 0,
+            total: parseFloat(document.getElementById('total-sum').textContent) || 0
+        };
+
+        rowIds.forEach(rowId => {
+            const barcodeElement = document.getElementById(`barcode-${rowId}`);
+            const itemNameElement = document.getElementById(`item-name-${rowId}`);
+            const quantityElement = document.getElementById(`quantity-${rowId}`);
+            const priceElement = document.getElementById(`retail-price-${rowId}`);
+            const totalElement = document.getElementById(`total-${rowId}`);
+            const noteElement = document.getElementById(`note-${rowId}`);
+
+            if (barcodeElement && itemNameElement && quantityElement && priceElement && totalElement && noteElement) {
+                const quantity = parseFloat(quantityElement.value) || 0;
+                const price = parseFloat(priceElement.value) || 0;
+                
+                if (quantity > 0 || price > 0 || barcodeElement.value || itemNameElement.value) {
+                    invoiceData.items.push({
+                        rowNumber: rowId,
+                        barcode: barcodeElement.value,
+                        itemName: itemNameElement.value,
+                        quantity: quantity,
+                        retailPrice: price,
+                        total: parseFloat(totalElement.value) || 0,
+                        note: noteElement.value
+                    });
+                }
+            }
+        });
+
+        console.log('Invoice Data:', invoiceData);
+        showNotification(`Invoice Saved! Items: ${invoiceData.items.length}, Total: ${invoiceData.total.toFixed(2)}`, "success");
+        
+        // Generate new invoice number for next invoice
+        invoiceCounter++;
+        const newInvoiceNumber = 'INV-' + String(invoiceCounter).padStart(4, '0');
+        document.getElementById('invoice-number').textContent = newInvoiceNumber;
+    }
+
+    function printInvoice() {
+        // Update customer info display before printing
+        updateCustomerInfoDisplay();
+        showNotification("Preparing invoice for printing...", "info");
+        setTimeout(() => {
+            window.print();
+        }, 1000);
+    }
+
+    function cancelInvoice() {
+        if (confirm("Are you sure you want to cancel this invoice? All data will be lost.")) {
+            // Reset form fields
+            document.getElementById('customer-account').value = '';
+            document.getElementById('currency').value = 'USD';
+            document.getElementById('payment-method').value = 'on-account';
+            document.getElementById('discount-type').value = 'amount';
+            document.getElementById('discount').value = '0.00';
+            
+            // Reset selection
+            selectedRowId = null;
+            document.getElementById('delete-selected-btn').disabled = true;
+            
+            // Remove all rows except the first one
+            while (rowIds.length > 1) {
+                removeLastRow();
+            }
+            
+            // Clear the first row
+            const firstRowId = rowIds[0];
+            document.getElementById(`barcode-${firstRowId}`).value = '';
+            document.getElementById(`item-name-${firstRowId}`).value = '';
+            document.getElementById(`quantity-${firstRowId}`).value = '0';
+            document.getElementById(`retail-price-${firstRowId}`).value = '0.00';
+            document.getElementById(`total-${firstRowId}`).value = '0.00';
+            document.getElementById(`note-${firstRowId}`).value = '';
+            
+            updateCurrencySymbol();
+            updateCustomerInfoDisplay();
+            updateInvoiceSum();
+            showNotification("Invoice cancelled successfully.", "info");
+        }
+    }
+
+    function showNotification(message, type) {
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+            max-width: 300px;
+        `;
+        
+        // Set color based on type
+        switch(type) {
+            case 'success':
+                notification.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                break;
+            case 'error':
+                notification.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+                break;
+            case 'warning':
+                notification.style.background = 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)';
+                break;
+            case 'info':
+                notification.style.background = 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)';
+                break;
+        }
+        
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        // Remove notification after 3 seconds
+        setTimeout(() => {
+            notification.style.animation = 'slideOut 0.3s ease-in';
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 300);
+        }, 3000);
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(event) {
+        if (event.ctrlKey && event.key === 'Enter') {
+            event.preventDefault();
+            saveInvoice();
+        }
+        
+        if (event.ctrlKey && event.key === 'n') {
+            event.preventDefault();
+            addRow();
+        }
+        
+        if (event.key === 'Delete' && selectedRowId) {
+            event.preventDefault();
+            deleteSelectedRow();
+        }
+    });
+
+    // Add CSS for slideOut animation
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+        }
+    `;
+
+    // ...existing code...
+    document.head.appendChild(style);
+</script>
+</body>
+</html>
